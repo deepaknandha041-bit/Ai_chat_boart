@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="chat-container">
+        <header>
+            <h1>ChatBoard AI <small style="font-size: 0.6rem; color: #64748b;">v10.0</small></h1>
+            <div class="header-right">
+                <button id="settings-btn" title="API Settings">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor"
+                            d="M12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5zm7-1.42l2.31 1.45-1 1.73-2.61-.35c-.41.34-.87.64-1.37.89l-.53 2.7h-2l-.53-2.7c-.5-.25-.96-.55-1.37-.89l-2.61.35-1-1.73 2.31-1.45c-.04-.26-.06-.52-.06-.78s.02-.52.06-.78l-2.31-1.45 1-1.73 2.61.35c.41-.34.87-.64 1.37-.89l.53-2.7h2l.53 2.7c.5.25.96.55 1.37.89l2.61-.35 1 1.73-2.31 1.45c.04.26.06.52.06.78s-.02.52-.06.78z">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div id="settings-panel" class="settings-panel hidden">
+            <input type="password" id="api-key-input" placeholder="Enter OpenAI (sk-...) or Hugging Face (hf_...) key">
+            <p class="help-text">Get a free open-source token at <a href="https://huggingface.co/settings/tokens"
+                    target="_blank" style="color: var(--accent-color);">huggingface.co</a></p>
+        </div>
+
+        <div id="chat-window" class="chat-window">
+            <div class="message bot-message">
+                <div class="bubble">Hello! I'm ChatBoard AI. How can I help you today?</div>
+                <div class="timestamp">Just now</div>
+            </div>
+        </div>
+
+        <div id="typing-indicator" class="typing-indicator hidden">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Type a message..." autocomplete="off">
+            <button id="send-btn">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
